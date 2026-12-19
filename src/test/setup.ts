@@ -1,18 +1,6 @@
-/// <reference types="vitest" />
-/// <reference types="@testing-library/jest-dom" />
-
-import { expect, afterEach, vi, beforeEach } from 'vitest';
+import { afterEach, vi, beforeEach } from 'vitest';
 import { cleanup } from '@testing-library/react';
-import * as matchers from '@testing-library/jest-dom/matchers';
-import { TestingLibraryMatchers } from '@testing-library/jest-dom/matchers';
-
-// Extend Vitest's expect with Jest DOM matchers
-expect.extend(matchers);
-
-declare module 'vitest' {
-  interface Assertion<T = any> extends jest.Matchers<void, T>, TestingLibraryMatchers<T, void> {}
-  interface AsymmetricMatchersContaining extends jest.Matchers<void, any>, TestingLibraryMatchers<any, void> {}
-}
+import '@testing-library/jest-dom/vitest';
 
 // Mock window.matchMedia
 beforeEach(() => {
